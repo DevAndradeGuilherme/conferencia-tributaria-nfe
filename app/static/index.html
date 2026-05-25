@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Conferência Tributária</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <section id="appView" class="app-view">
+    <aside class="sidebar">
+      <div class="brand-row compact">
+        <div class="mark">CT</div>
+        <div><strong>Conferência</strong><span>Tributária</span></div>
+      </div>
+      <nav class="nav-list">
+        <button class="nav active" data-screen="dashboard">Dashboard</button>
+        <button class="nav" data-screen="processar">Processar nota</button>
+        <button class="nav" data-screen="tabela">Tabela tributária</button>
+        <button class="nav" data-screen="historico">Histórico</button>
+      </nav>
+      <div class="user-box">
+        <label class="employee-field">
+          <small>Funcionário usando</small>
+          <input id="employeeName" placeholder="Seu nome" />
+        </label>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="screenTitle">Dashboard</h1>
+          <p id="screenSubtitle">Resumo operacional da conferência tributária.</p>
+        </div>
+        <div id="tableStatus" class="pill muted">Tabela não configurada</div>
+      </header>
+
+      <section id="screen-dashboard" class="screen active">
+        <div class="metrics">
+          <article class="metric"><span>Total</span><strong id="dashTotal">0</strong></article>
+          <article class="metric"><span>Sem divergência</span><strong id="dashOk">0</strong></article>
+          <article class="metric"><span>Com divergência</span><strong id="dashDiv">0</strong></article>
+          <article class="metric"><span>Não localizados</span><strong id="dashNaoLoc">0</strong></article>
+        </div>
+        <div class="grid two">
+          <section class="card">
+            <h2>Última análise</h2>
+            <p id="lastAnalysis" class="soft">Nenhuma nota processada nesta sessão.</p>
+            <button class="primary small" data-go="processar">Processar nova nota</button>
+          </section>
+          <section class="card">
+            <h2>Tabela interna</h2>
+            <p id="internalTableText" class="soft">Cadastre a tabela tributária uma única vez para usar nas próximas conferências.</p>
+            <button class="secondary small" data-go="tabela">Configurar tabela</button>
+          </section>
+        </div>
+      </section>
+
+      <section id="screen-processar" class="screen">
+        <div class="grid two">
+          <section class="card">
+            <h2>Arquivos da nota</h2>
+            <p class="soft">A tabela tributária será usada do cadastro interno do sistema.</p>
+            <form id="processForm" class="stack">
+              <label class="field"><span>Funcionário responsável</span><input id="employeeNameProcess" placeholder="Seu nome" /></label>
+              <label class="filebox"><span>XML oficial da NF-e</span><input type="file" id="xml" accept=".xml" required /></label>
+              <label class="filebox"><span>CSV/TXT exportado do ERP</span><input type="file" id="erp" accept=".csv,.txt" required /></label>
+              <label class="field"><span>Classificação preferencial</span><select id="classificacao"><option>VAREJO/ATACADO</option><option>INDUSTRIA</option><option>TODOS</option></select></label>
+              <button class="primary" type="submit">Processar conferência</button>
+            </form>
+          </section>
+          <section class="card">
+            <h2>Resumo da análise</h2>
+            <div id="loading" class="loading hidden"><div class="spinner"></div><span>Processando nota...</span></div>
+            <div class="mini-metrics">
+              <div><strong id="mTotal">0</strong><span>Produtos</span></div>
+              <div><strong id="mOk">0</strong><span>OK</span></div>
+              <div><strong id="mDiv">0</strong><span>Divergentes</span></div>
+              <div><strong id="mNaoLoc">0</strong><span>Não localizados</span></div>
+            </div>
+            <p id="jobInfo" class="soft">Nenhum processamento realizado.</p>
+          </section>
+        </div>
+        <section class="card results-card">
+          <div class="section-head">
+            <div><h2>Resultado</h2><p id="resultCount">Aguardando processamento.</p></div>
+            <input id="filterInput" class="search" placeholder="Filtrar resultado..." />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Item</th><th>Produto</th><th>Campo</th><th>XML</th><th>ERP</th><th>Status</th><th>Tabela</th><th>Confiança</th></tr></thead>
+              <tbody id="resultBody"><tr><td colspan="8" class="empty">Nenhum resultado ainda.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="screen-tabela" class="screen">
+        <section class="card narrow">
+          <h2>Tabela tributária interna</h2>
+          <p class="soft">Importe a tabela uma vez. Depois disso, todos usam a mesma base salva no sistema.</p>
+          <form id="tableForm" class="stack">
+            <label class="field"><span>Funcionário responsável</span><input id="employeeNameTable" placeholder="Seu nome" /></label>
+            <label class="filebox"><span>Arquivo CSV/TXT de tabelas tributárias</span><input type="file" id="taxTableFile" accept=".csv,.txt" required /></label>
+            <button class="primary" type="submit">Salvar tabela interna</button>
+          </form>
+          <div id="tableInfo" class="info-box">Nenhuma tabela cadastrada.</div>
+        </section>
+      </section>
+
+      <section id="screen-historico" class="screen">
+        <section class="card">
+          <div class="section-head">
+            <div><h2>Histórico de uso</h2><p>Notas processadas e funcionário responsável.</p></div>
+            <button class="secondary small" id="refreshHistory">Atualizar</button>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </section>
+    </main>
+  </section>
+
+  <dialog id="historyModal">
+    <div class="modal large">
+      <div class="section-head"><div><h2 id="historyTitle">Histórico</h2><p id="historyMeta"></p></div><button class="ghost" id="closeHistory">Fechar</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Item</th><th>Produto</th><th>Campo</th><th>XML</th><th>ERP</th><th>Status</th><th>Tabela</th><th>Confiança</th></tr></thead><tbody id="historyBody"></tbody></table></div>
+    </div>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

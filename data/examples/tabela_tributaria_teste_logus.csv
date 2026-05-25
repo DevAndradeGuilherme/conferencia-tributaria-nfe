@@ -1,0 +1,6 @@
+Finalidade;Código;Tipo;Classificação;CFOP;UF Ori;UF Des;Descrição;Para;Fornecedor;Dt Inicio;Tipo.1;Cálculo;Origem;Red ST no ICMS;CST;Alíq ICMS;Red ICMS;Aliq ST Atacado;Red ST Atacado;Aliq ST Varejo;Red ST Varejo;Aliq FCP Orig;Red ST Ori;Aliq ST FCP ;Red ST FCP ;Atacado;Indústria;Data;Usuário;Benefício Fiscal;Id
+Escrituração;101;Entrada;VAREJO/ATACADO;1102;RJ;RJ;ICMS20 RED 65;Todos;;01/01/2025;Sem ST;Sem Cálculo;0;0;20;20,00;65,00;0,00;0,00;0,00;0,00;0,00;0,00;0,00;0,00;0,00;0,00;;;;101
+Escrituração;102;Entrada;VAREJO/ATACADO;1403;RJ;RJ;ICMS70 RED 45 MVA 25;Todos;;01/01/2025;ST (Padrão);MVA;0;0;70;20,00;45,45;20,00;45,45;20,00;45,45;0,00;0,00;0,00;0,00;25,0000;25,0000;;;;102
+Escrituração;103;Entrada;VAREJO/ATACADO;1403;RJ;RJ;ICMS70 RED 45 MVA 33;Todos;;01/01/2025;ST (Padrão);MVA;0;0;70;20,00;45,45;20,00;45,45;20,00;45,45;0,00;0,00;0,00;0,00;33,7100;33,7100;;;;103
+Escrituração;104;Entrada;VAREJO/ATACADO;1102;RJ;RJ;ICMS20 RED 30;Todos;;01/01/2025;Sem ST;Sem Cálculo;0;0;20;20,00;30,00;0,00;0,00;0,00;0,00;0,00;0,00;0,00;0,00;0,00;0,00;;;;104
+Escrituração;105;Entrada;VAREJO/ATACADO;1102;RJ;RJ;ICMS20 RED 65 FCP;Todos;;01/01/2025;Sem ST;Sem Cálculo;0;0;20;20,00;65,00;0,00;0,00;0,00;0,00;2,00;0,00;0,00;0,00;0,00;0,00;;;;105

@@ -1,0 +1,8 @@
+[project]
+name = "conferencia-tributaria-nfe"
+version = "1.0.0"
+description = "Aplicação web local para conferência tributária entre XML NF-e e arquivo ERP."
+requires-python = ">=3.12,<3.14"
+
+[tool.ruff]
+line-length = 100

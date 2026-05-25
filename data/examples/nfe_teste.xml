@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00">
+  <NFe>
+    <infNFe versao="4.00">
+      <det nItem="1">
+        <prod>
+          <cProd>789100000001</cProd>
+          <cEAN>789100000001</cEAN>
+          <xProd>ARROZ TIPO 1 5KG</xProd>
+          <qCom>10.0000</qCom>
+          <vUnCom>25.00</vUnCom>
+          <vProd>250.00</vProd>
+        </prod>
+        <imposto>
+          <ICMS>
+            <ICMS20>
+              <orig>0</orig>
+              <CST>20</CST>
+              <modBC>3</modBC>
+              <pRedBC>65.00</pRedBC>
+              <vBC>87.50</vBC>
+              <pICMS>20.00</pICMS>
+              <vICMS>17.50</vICMS>
+            </ICMS20>
+          </ICMS>
+        </imposto>
+      </det>
+
+      <det nItem="2">
+        <prod>
+          <cProd>789100000002</cProd>
+          <cEAN>789100000002</cEAN>
+          <xProd>FEIJAO CARIOCA 1KG</xProd>
+          <qCom>20.0000</qCom>
+          <vUnCom>8.00</vUnCom>
+          <vProd>160.00</vProd>
+        </prod>
+        <imposto>
+          <ICMS>
+            <ICMS20>
+              <orig>0</orig>
+              <CST>20</CST>
+              <modBC>3</modBC>
+              <pRedBC>65.00</pRedBC>
+              <vBC>56.00</vBC>
+              <pICMS>20.00</pICMS>
+              <vICMS>11.20</vICMS>
+            </ICMS20>
+          </ICMS>
+        </imposto>
+      </det>
+
+      <det nItem="3">
+        <prod>
+          <cProd>789100000003</cProd>
+          <cEAN>789100000003</cEAN>
+          <xProd>MACARRAO ESPAGUETE</xProd>
+          <qCom>15.0000</qCom>
+          <vUnCom>4.50</vUnCom>
+          <vProd>67.50</vProd>
+        </prod>
+        <imposto>
+          <ICMS>
+            <ICMS70>
+              <orig>0</orig>
+              <CST>70</CST>
+              <modBC>3</modBC>
+              <pRedBC>45.45</pRedBC>
+              <vBC>36.82</vBC>
+              <pICMS>20.00</pICMS>
+              <vICMS>7.36</vICMS>
+              <modBCST>4</modBCST>
+              <pMVAST>25.0000</pMVAST>
+              <vBCST>49.51</vBCST>
+              <pICMSST>20.00</pICMSST>
+              <vICMSST>2.47</vICMSST>
+            </ICMS70>
+          </ICMS>
+        </imposto>
+      </det>
+
+      <det nItem="4">
+        <prod>
+          <cProd>789100000004</cProd>
+          <cEAN>789100000004</cEAN>
+          <xProd>REFRIGERANTE COLA 2L</xProd>
+          <qCom>12.0000</qCom>
+          <vUnCom>7.00</vUnCom>
+          <vProd>84.00</vProd>
+        </prod>
+        <imposto>
+          <ICMS>
+            <ICMS70>
+              <orig>0</orig>
+              <CST>70</CST>
+              <modBC>3</modBC>
+              <pRedBC>30.00</pRedBC>
+              <vBC>58.80</vBC>
+              <pICMS>20.00</pICMS>
+              <vICMS>11.76</vICMS>
+              <modBCST>4</modBCST>
+              <pMVAST>33.7100</pMVAST>
+              <vBCST>78.61</vBCST>
+              <pICMSST>20.00</pICMSST>
+              <vICMSST>3.92</vICMSST>
+            </ICMS70>
+          </ICMS>
+        </imposto>
+      </det>
+
+      <det nItem="5">
+        <prod>
+          <cProd>789100000005</cProd>
+          <cEAN>789100000005</cEAN>
+          <xProd>BISCOITO CHOCOLATE</xProd>
+          <qCom>18.0000</qCom>
+          <vUnCom>3.50</vUnCom>
+          <vProd>63.00</vProd>
+        </prod>
+        <imposto>
+          <ICMS>
+            <ICMS20>
+              <orig>0</orig>
+              <CST>20</CST>
+              <modBC>3</modBC>
+              <pRedBC>65.00</pRedBC>
+              <vBC>22.05</vBC>
+              <pICMS>20.00</pICMS>
+              <vICMS>4.41</vICMS>
+            </ICMS20>
+          </ICMS>
+        </imposto>
+      </det>
+    </infNFe>
+  </NFe>
+</nfeProc>
